@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:22-slim AS deps
+FROM node:22.23.5-bookworm-slim AS deps
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 WORKDIR /workspace
@@ -23,7 +23,7 @@ COPY apps/backend apps/backend
 
 RUN pnpm --filter backend build
 
-FROM node:22-slim AS prod-deps
+FROM node:22.23.5-bookworm-slim AS prod-deps
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 WORKDIR /workspace
@@ -36,7 +36,7 @@ COPY apps/frontend/package.json apps/frontend/package.json
 
 RUN pnpm install --frozen-lockfile --prod --filter backend --ignore-scripts
 
-FROM node:22-slim AS runner
+FROM node:22.23.5-bookworm-slim AS runner
 
 ENV NODE_ENV=production
 ENV PORT=4000

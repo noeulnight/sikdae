@@ -26,7 +26,7 @@ COPY apps/frontend apps/frontend
 
 RUN pnpm --filter frontend build
 
-FROM nginx:stable-alpine AS runner
+FROM nginx:1.30.8-alpine AS runner
 
 COPY apps/frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /workspace/apps/frontend/dist /usr/share/nginx/html
