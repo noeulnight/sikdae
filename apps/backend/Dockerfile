@@ -38,8 +38,6 @@ RUN pnpm install --frozen-lockfile --prod --filter backend --ignore-scripts
 
 FROM node:22.23.5-bookworm-slim AS runner
 
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
-
 ENV NODE_ENV=production
 ENV PORT=4000
 WORKDIR /app
